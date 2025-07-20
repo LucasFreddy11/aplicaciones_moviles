@@ -1,39 +1,52 @@
 import { DataTypes } from "sequelize";
 import { psql } from "../config/db.js";
+import Role from "./role.model.js";
 
-const Client = psql.define('clients', {
+const Client = psql.define( "clients",
+  {
     id: {
-        type: DataTypes.INTEGER,
-        autoIncrement: true,
-        primaryKey: true
+      type: DataTypes.BIGINT,
+      primaryKey: true,
+      autoIncrement: true,
     },
-    name: {
-        type: DataTypes.STRING(100),
-        allowNull: false
+    first_name: {
+      type: DataTypes.STRING(50),
+      allowNull: false,
     },
     last_name: {
-        type: DataTypes.STRING(100),
-        allowNull: false
+      type: DataTypes.STRING(50),
+      allowNull: false,
     },
     email: {
-        type: DataTypes.STRING(255),
-        unique: true
+      type: DataTypes.STRING(100),
+      allowNull: false,
+      unique: true,
     },
     password: {
-        type: DataTypes.STRING(255),
-        allowNull: false
+      type: DataTypes.TEXT,
+      allowNull: false,
     },
-    id_rol: {
-        type: DataTypes.INTEGER,
-        defaultValue:1,
-        references:{
-            model:'rol',
-            key: 'id_rol'
-        }
-    }
-},{
-    tableName: 'clients',
-    timestamps:false
-});
+    role_id: {
+      type: DataTypes.BIGINT,
+      allowNull: false,
+      references: {
+        model: Role,
+        key: "id",
+      },
+    },
+    status: {
+      type: DataTypes.STRING(20),
+      allowNull: false,
+      defaultValue: "active",
+    },
+  },
+  {
+    tableName: "clients",
+    timestamps: false,
+  }
+);
+
+// Asociación
+Client.belongsTo(Role, { foreignKey: "role_id" });
 
 export default Client;

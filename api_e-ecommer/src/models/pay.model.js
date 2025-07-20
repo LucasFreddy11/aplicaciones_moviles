@@ -1,19 +1,36 @@
 import { DataTypes } from "sequelize";
 import { psql } from "../config/db.js";
 
-const Pay = psql.define('pay', {
+const PaymentMethod = psql.define(
+  "payment_methods",
+  {
     id: {
-        type: DataTypes.INTEGER,
-        autoIncrement: true,
-        primaryKey: true
+      type: DataTypes.BIGINT,
+      primaryKey: true,
+      autoIncrement: true,
     },
-    name:{
-        type:DataTypes.STRING(100),
-        allowNull: false //in database it's not null
-    }
-},{
-    tableName:'pay',
-    timestamps:false
-});
+    name: {
+      type: DataTypes.STRING(50),
+      allowNull: false,
+    },
+    provider: {
+      type: DataTypes.STRING(50),
+      allowNull: true,
+    },
+    config_json: {
+      type: DataTypes.JSONB,
+      allowNull: true,
+    },
+    active: {
+      type: DataTypes.BOOLEAN,
+      allowNull: false,
+      defaultValue: true,
+    },
+  },
+  {
+    tableName: "payment_methods",
+    timestamps: false,
+  }
+);
 
-export default Pay;
+export default PaymentMethod;

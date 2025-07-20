@@ -1,35 +1,37 @@
-import { DataTypes } from 'sequelize';
-import { psql } from '../config/db.js';
+import { DataTypes } from "sequelize";
+import { psql } from "../config/db.js";
+import Product from "./product.model.js";
+import Discount from "./discount.model.js";
 
-const ProductDiscount = psql.define('products_discount', {
-  id: {
-    type: DataTypes.INTEGER,
-    autoIncrement: true,
-    primaryKey: true
+const DiscountProduct = psql.define(
+  "discount_products",
+  {
+    discount_id: {
+      type: DataTypes.BIGINT,
+      allowNull: false,
+      references: {
+        model: Discount,
+        key: "id",
+      },
+    },
+    product_id: {
+      type: DataTypes.BIGINT,
+      allowNull: false,
+      references: {
+        model: Product,
+        key: "id",
+      },
+    },
   },
-  product_id: {
-    type: DataTypes.INTEGER,
-    allowNull: false,
-    references: {
-      model: 'products',
-      key: 'id'
-    }
-  },
-  discount_id: {
-    type: DataTypes.INTEGER,
-    allowNull: false,
-    references: {
-      model: 'discount',
-      key: 'id'
-    }
-  },
-  applied_date: {
-    type: DataTypes.DATEONLY,
-    allowNull: false
+  {
+    tableName: "discount_products",
+    timestamps: false,
+    primaryKey: false,
   }
-}, {
-  tableName: 'products_discount',
-  timestamps: false
-});
+);
 
-export default ProductDiscount;
+// Asociación
+DiscountProduct.belongsTo(Discount, { foreignKey: "discount_id" });
+DiscountProduct.belongsTo(Product, { foreignKey: "product_id" });
+
+export default DiscountProduct;
