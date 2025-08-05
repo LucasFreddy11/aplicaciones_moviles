@@ -4,16 +4,60 @@ import Product from "../models/product.model.js"
 
 export class ReviewCtrl {
 
+
+     // Nuevo método para obtener TODAS las reseñas (sin filtro por producto)
+    static getAllReviews = async (req, res) => {
+        try {
+            const reviews = await Review.findAll({
+                include: [
+                    { model: Client, attributes: ['id', 'first_name', 'last_name', 'email'] },
+                    { model: Product, attributes: ['id', 'name'] }
+                ]
+            });
+            res.json(reviews);
+        } catch (error) {
+            console.error(error);
+            res.status(500).json({ message: 'Error al obtener todas las reseñas', error: error.message });
+        }
+    };
+
+    // Método actualizado para obtener reseñas por ID de producto
+    static getReviewsByProductId = async (req, res) => {
+        try {
+            const { product_id } = req.params; // Ahora product_id se obtiene de la URL
+
+            if (!product_id) { // Validación adicional
+                return res.status(400).json({ message: 'Se requiere el ID del producto para esta búsqueda' });
+            }
+
+            const reviews = await Review.findAll({
+                where: { product_id }, // Usamos la variable product_id correctamente
+                include: [
+                    { model: Client, attributes: ['id', 'first_name', 'last_name', 'email'] },
+                    { model: Product, attributes: ['id', 'name'] }
+                ]
+            });
+
+            if (reviews.length === 0) {
+                return res.status(404).json({ message: 'No se encontraron reseñas para este producto' });
+            }
+            res.json(reviews);
+        } catch (error) {
+            console.error(error);
+            res.status(500).json({ message: 'Error al obtener las reseñas por producto', error: error.message });
+        }
+    };
+
      //Get all reviews for a product
     static get = async (req, res) => {
         try {
-            const { id_product } = req.params;
+            const { product_id } = req.params; 
             const reviews = await Review.findAll({
-                where: { id_product },
+                where: { product_id }, 
                 include: [
                     {
                         model: Client,
-                        attributes: ['id', 'name', 'last_name', 'email']
+                        attributes: ['id', 'first_name', 'last_name', 'email'] 
                     },
                     {
                         model: Product,
@@ -27,6 +71,7 @@ export class ReviewCtrl {
             }
             res.json(reviews)
         } catch (error) {
+              console.error(error);
             res.status(500).json({ message: 'Error al obtener las reseñas', error });
         }
     };
@@ -50,6 +95,7 @@ export class ReviewCtrl {
             }
             res.json(review);
         } catch (error) {
+            console.error(error);
             res.status(500).json({ message: 'Error al obtener la reseña', error })
         }
     };

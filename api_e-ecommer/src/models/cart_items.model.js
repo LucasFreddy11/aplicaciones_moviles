@@ -1,7 +1,7 @@
 import { DataTypes } from "sequelize";
 import { psql } from "../config/db.js";
 import Cart from "./cart.model.js";
-import Product from "./pay.model.js";
+import Product from "./product.model.js";
 
 const CartItem = psql.define(
     "cart_items",

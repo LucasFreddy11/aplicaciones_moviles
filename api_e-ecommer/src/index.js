@@ -17,7 +17,10 @@ import paymentMethodRoutes from "./routers/pay.routes.js";
 import reviewRoutes from "./routers/review.routes.js";
 import menuItemRoutes from "./routers/menuItems.routes.js";
 import roleMenuItemRoutes from "./routers/roleMenuItem.routes.js";
-import productImageRoutes from "./routers/products.routes.js"; 
+import productImageRouter from "./routers/productImages.routes.js";
+
+import "./models/associations.js";
+
 
 const app = express();
 const port = process.env.PORT || 4000;
@@ -33,22 +36,22 @@ app.get("/", (__, res) => {
   res.send("Express + Node Server LIVE");
 });
 
-app.use("/clients", clientRoutes);
-app.use("/roles", roleRoutes);
-app.use("/categories", categoryRoutes);
-app.use("/products", productRoutes);
+app.use("/clients", clientRoutes); //ya esta 
+app.use("/roles", roleRoutes);  //ya esta 
+app.use("/categories", categoryRoutes); //esta
+app.use("/products", productRoutes); //ya etsa 
 app.use("/discounts", discountRoutes);
 app.use("/discount-products", discountProductRoutes);
 app.use("/discount-categories", discountCategoryRoutes);
-app.use("/carts", cartRoutes);
+app.use("/cart", cartRoutes); //ya esta 
 app.use("/cart-items", cartItemRoutes);
 app.use("/orders", orderRoutes);
 app.use("/order-items", orderItemRoutes);
 app.use("/payment-methods", paymentMethodRoutes);
-app.use("/reviews", reviewRoutes);
+app.use("/reviews", reviewRoutes);//
 app.use("/menu-items", menuItemRoutes);
 app.use("/role-menu-items", roleMenuItemRoutes);
-app.use("/product-images", productImageRoutes);
+app.use("/product-images", productImageRouter);
 
 
 app.listen(port, () => {

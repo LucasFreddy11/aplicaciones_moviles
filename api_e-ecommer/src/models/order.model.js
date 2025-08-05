@@ -60,9 +60,11 @@ const Order = psql.define(
     }
 );
 
+
 // Asociaciones
 Order.belongsTo(Client, { foreignKey: "client_id" });
 Order.belongsTo(PaymentMethod, { foreignKey: "payment_method_id" });
 Order.belongsTo(Address, { foreignKey: "shipping_address_id" });
 
 export default Order;
+

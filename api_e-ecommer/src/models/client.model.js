@@ -2,7 +2,7 @@ import { DataTypes } from "sequelize";
 import { psql } from "../config/db.js";
 import Role from "./role.model.js";
 
-const Client = psql.define( "clients",
+const Client = psql.define("clients",
   {
     id: {
       type: DataTypes.BIGINT,
@@ -10,33 +10,28 @@ const Client = psql.define( "clients",
       autoIncrement: true,
     },
     first_name: {
-      type: DataTypes.STRING(50),
+      type: DataTypes.STRING(255),
       allowNull: false,
     },
     last_name: {
-      type: DataTypes.STRING(50),
+      type: DataTypes.STRING(255),
       allowNull: false,
     },
     email: {
-      type: DataTypes.STRING(100),
+      type: DataTypes.STRING(255),
       allowNull: false,
       unique: true,
     },
     password: {
-      type: DataTypes.TEXT,
+      type: DataTypes.STRING(255),
       allowNull: false,
     },
     role_id: {
       type: DataTypes.BIGINT,
       allowNull: false,
-      references: {
-        model: Role,
-        key: "id",
-      },
     },
     status: {
-      type: DataTypes.STRING(20),
-      allowNull: false,
+      type: DataTypes.STRING(50),
       defaultValue: "active",
     },
   },

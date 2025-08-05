@@ -1,13 +1,13 @@
 import express from 'express';
 import { OrderCtrl } from '../controllers/order.ctrl.js';
 
-const router = express.Router();
+const orderRoutes = express.Router();
 
 // Orders
-router.get('/orders', OrderCtrl.get);
-router.get('/orders/:id', OrderCtrl.getById);
-router.post('/orders', OrderCtrl.create);
-router.put('/orders/:id', OrderCtrl.update);
-router.delete('/orders/:id', OrderCtrl.delete);
+orderRoutes .get('/', OrderCtrl.get);
+orderRoutes.get('/:id', OrderCtrl.getById);
+orderRoutes.post('/', OrderCtrl.create);
+orderRoutes.put('/:id', OrderCtrl.update);
+orderRoutes.delete('/:id', OrderCtrl.delete);
 
-export default router;
+export default orderRoutes;

@@ -1,41 +1,29 @@
 import { DataTypes } from "sequelize";
 import { psql } from "../config/db.js";
 
-const Review = psql.define("review", {
+const Review = psql.define("reviews", { // Cambiado a "reviews" para que coincida con tableName
     id: {
-        type: DataTypes.INTEGER,
+        type: DataTypes.BIGINT, // Cambiado a BIGINT para consistencia con otros IDs
         autoIncrement: true,
         primaryKey: true,
     },
-    client_id: {  
-        type: DataTypes.INTEGER,
+    client_id: {
+        type: DataTypes.BIGINT, // Cambiado a BIGINT
         allowNull: false,
-        references: {
-            model: 'clients',
-            key: 'id',
-        },
+      
     },
-    product_id: {  
-        type: DataTypes.INTEGER,
+    product_id: {
+        type: DataTypes.BIGINT, // Cambiado a BIGINT
         allowNull: false,
-        references: {
-            model: 'products',
-            key: 'id',
-        },
+        
     },
     review_text: {
         type: DataTypes.TEXT,
         allowNull: true,
     },
 }, {
-    tableName: 'reviews',  
+    tableName: 'reviews',
     timestamps: false,
 });
-
-// Conexión con los modelos
-Review.associate = (models) => {
-    Review.belongsTo(models.Client, { foreignKey: "client_id" });
-    Review.belongsTo(models.Product, { foreignKey: "product_id" });
-};
 
 export default Review;

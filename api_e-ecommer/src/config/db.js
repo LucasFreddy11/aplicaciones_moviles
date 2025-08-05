@@ -11,7 +11,7 @@ export const psql = new Sequelize(process.env.DB_NAME, process.env.DB_USER, proc
 export async function connectPostgres() {
     try {
         await psql.authenticate();
-        await psql.sync();
+        await psql.sync({ force: true });
         console.log('*****Connection has been established successfully.*****');
     } catch (error) {
         console.error('Unable to connect to the database:', error);

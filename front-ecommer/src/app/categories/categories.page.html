@@ -1,0 +1,48 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Categorías</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- Formulario de crear/editar categoría -->
+  <div class="form-section ion-margin-bottom">
+    <ion-list lines="none">
+      <ion-item>
+        <ion-label position="stacked">Nombre de la categoría</ion-label>
+        <ion-input [(ngModel)]="form.name" placeholder="Ej. Bebidas" clearInput></ion-input>
+      </ion-item>
+    </ion-list>
+
+    <ion-button expand="block" color="success" (click)="saveCategory()">
+      {{ editingId ? 'Actualizar' : 'Crear' }} Categoría
+    </ion-button>
+  </div>
+
+  <!-- Lista de categorías -->
+  <div class="list-section">
+    <ion-list>
+      <ion-list-header>
+        <ion-label class="ion-text-center">📂 Categorías Registradas</ion-label>
+      </ion-list-header>
+
+      <ion-item *ngFor="let cat of categories">
+        <ion-label>{{ cat.name }}</ion-label>
+
+        <ion-buttons slot="end">
+          <!-- Botón editar -->
+          <ion-button fill="clear" color="warning" (click)="editCategory(cat)">
+            <ion-icon name="create-outline" slot="icon-only"></ion-icon>
+          </ion-button>
+
+          <!-- Botón eliminar -->
+          <ion-button fill="clear" color="danger" (click)="cat.id !== undefined && deleteCategory(cat.id)">
+            <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+          </ion-button>
+
+        </ion-buttons>
+      </ion-item>
+    </ion-list>
+  </div>
+</ion-content>

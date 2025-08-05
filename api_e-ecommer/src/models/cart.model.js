@@ -35,7 +35,6 @@ const Cart = psql.define(
   }
 );
 
-// Asociación
 Cart.belongsTo(Client, { foreignKey: "client_id" });
 
 export default Cart;

@@ -2,7 +2,7 @@ import ProductImage from "../models/product_images.model.js";
 import Product from "../models/product.model.js";
 
 export class ProductImageCtrl {
-    // Get all product images
+    // Obtener todas las imágenes de productos
     static get = async (req, res) => {
         try {
             const productImages = await ProductImage.findAll({
@@ -14,7 +14,7 @@ export class ProductImageCtrl {
         }
     };
 
-    // Get product image by ID
+    // Obtener una imagen de producto por ID
     static getById = async (req, res) => {
         try {
             const { id } = req.params;
@@ -30,10 +30,12 @@ export class ProductImageCtrl {
         }
     };
 
-    // Create a new product image
+    // Crear una nueva imagen para el producto
     static create = async (req, res) => {
         try {
             const { product_id, file_path, alt_text, is_primary } = req.body;
+
+            // Crear una nueva imagen
             const newProductImage = await ProductImage.create({
                 product_id,
                 file_path,
@@ -46,19 +48,19 @@ export class ProductImageCtrl {
         }
     };
 
-    // Update product image
+    // Actualizar una imagen de producto
     static update = async (req, res) => {
         try {
             const { id } = req.params;
             const { product_id, file_path, alt_text, is_primary } = req.body;
 
-            // Find the product image by ID
+            // Buscar la imagen de producto por ID
             const productImage = await ProductImage.findByPk(id);
             if (!productImage) {
                 return res.status(404).json({ message: 'Product image not found' });
             }
 
-            // Use Object.assign() to update the product image fields
+            // Actualizar los campos de la imagen de producto
             Object.assign(productImage, {
                 product_id,
                 file_path,
@@ -66,7 +68,7 @@ export class ProductImageCtrl {
                 is_primary,
             });
 
-            // Save the updated product image
+            // Guardar la imagen de producto actualizada
             await productImage.save();
 
             res.status(202).json(productImage); // Status 202 for accepted
@@ -75,7 +77,7 @@ export class ProductImageCtrl {
         }
     };
 
-    // Delete a product image
+    // Eliminar una imagen de producto
     static delete = async (req, res) => {
         try {
             const { id } = req.params;

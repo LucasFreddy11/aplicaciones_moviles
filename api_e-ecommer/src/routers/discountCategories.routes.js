@@ -4,9 +4,9 @@ import { DiscountCategoryCtrl } from '../controllers/discountCategory.ctrl.js';
 const router = express.Router();
 
 // Discount - Category relations
-router.get('/discount-categories', DiscountCategoryCtrl.get);
-router.get('/discount-categories/:id', DiscountCategoryCtrl.getById);
-router.post('/discount-categories', DiscountCategoryCtrl.create);
-router.delete('/discount-categories/:id', DiscountCategoryCtrl.delete);
+router.get('/', DiscountCategoryCtrl.get);
+router.get('/:id', DiscountCategoryCtrl.getById);
+router.post('/', DiscountCategoryCtrl.create);
+router.delete('/:id', DiscountCategoryCtrl.delete);
 
 export default router;

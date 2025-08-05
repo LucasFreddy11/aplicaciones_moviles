@@ -1,13 +1,14 @@
 import express from 'express';
 import { ProductCtrl } from '../controllers/product.ctrl.js';
 
-const router = express.Router();
+const productsRoutes = express.Router();
 
 // Products
-router.get('/products', ProductCtrl.get);
-router.get('/products/:id', ProductCtrl.getById);
-router.post('/products', ProductCtrl.create);
-router.put('/products/:id', ProductCtrl.update);
-router.delete('/products/:id', ProductCtrl.delete);
+productsRoutes.get('/', ProductCtrl.get);
+productsRoutes.get('/:id', ProductCtrl.getById);
+//productsRoutes.get('/categoria/:id', ProductCtrl.getById); // Obtener un producto por ID
+productsRoutes.post('/', ProductCtrl.create);
+productsRoutes.put('/:id', ProductCtrl.update);
+productsRoutes.delete('/:id', ProductCtrl.delete);
 
-export default router;
+export default productsRoutes;

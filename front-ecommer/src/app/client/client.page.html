@@ -1,0 +1,36 @@
+  <ion-header>
+    <ion-toolbar>
+      <ion-title>Nuevo Cliente</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content class="ion-padding">
+    <form (ngSubmit)="onSubmit()">
+      <ion-item>
+        <ion-label position="floating">Nombre</ion-label>
+        <ion-input [(ngModel)]="client.first_name" name="first_name"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">Apellido</ion-label>
+        <ion-input [(ngModel)]="client.last_name" name="last_name"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">Email</ion-label>
+        <ion-input [(ngModel)]="client.email" name="email" type="email"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">Contraseña</ion-label>
+        <ion-input [(ngModel)]="client.password" name="password" type="password"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">Rol</ion-label>
+        <ion-input [(ngModel)]="client.role_id" name="role_id" type="number"></ion-input>
+      </ion-item>
+
+      <ion-button expand="full" type="submit">Guardar</ion-button>
+    </form>
+  </ion-content>

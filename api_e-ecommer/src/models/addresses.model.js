@@ -25,6 +25,10 @@ const Address = psql.define("addresses",
       type: DataTypes.STRING(50),
       allowNull: false,
     },
+    country: {
+      type: DataTypes.STRING(50),
+      allowNull: true,
+    },
   },
   {
     tableName: "addresses",
@@ -32,7 +36,6 @@ const Address = psql.define("addresses",
   }
 );
 
-// Asociación
 Address.belongsTo(Client, { foreignKey: "client_id" });
 
 export default Address;

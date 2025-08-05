@@ -1,0 +1,7 @@
+{
+  "name": "front-ecommer",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
