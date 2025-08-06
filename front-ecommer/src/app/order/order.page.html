@@ -1,0 +1,62 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Órdenes</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form (ngSubmit)="onSubmit()">
+    <ion-item>
+      <ion-label>Cliente</ion-label>
+      <ion-select [(ngModel)]="selected.client_id" name="client_id" interface="popover">
+        <ion-select-option *ngFor="let client of clients" [value]="client.id">
+          {{ client.first_name }} {{ client.last_name }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Método de Pago</ion-label>
+      <ion-select [(ngModel)]="selected.payment_method_id" name="payment_method_id" interface="popover">
+        <ion-select-option *ngFor="let pay of payments" [value]="pay.id">
+          {{ pay.name }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Dirección</ion-label>
+      <ion-select [(ngModel)]="selected.shipping_address_id" name="shipping_address_id" interface="popover">
+        <ion-select-option *ngFor="let addr of addresses" [value]="addr.id">
+          {{ addr.city }} (ID: {{ addr.id }})
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Total</ion-label>
+      <ion-input type="number" [(ngModel)]="selected.total_amount" name="total_amount" min="0"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Estado</ion-label>
+      <ion-input [(ngModel)]="selected.status" name="status"></ion-input>
+    </ion-item>
+
+    <ion-button expand="block" type="submit">
+      {{ selected.id ? 'Actualizar' : 'Guardar' }}
+    </ion-button>
+  </form>
+
+  <ion-list>
+    <ion-item *ngFor="let order of orders">
+      <ion-label>
+        <h2>Cliente: {{ order.client?.first_name }} {{ order.client?.last_name }}</h2>
+        <p>Método Pago: {{ order.payment_method?.name }} | Ciudad: {{ order.address?.city }}</p>
+        <p>Total: ${{ order.total_amount }} | Estado: {{ order.status }}</p>
+      </ion-label>
+      <ion-button fill="clear" slot="end" (click)="edit(order)">Editar</ion-button>
+      <ion-button fill="clear" color="danger" slot="end" (click)="onDelete(order.id)">Eliminar</ion-button>
+    </ion-item>
+  </ion-list>
+</ion-content>

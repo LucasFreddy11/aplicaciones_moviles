@@ -1,4 +1,4 @@
-import Address from "../models/address.model.js";
+import Address from "../models/addresses.model.js";
 import Client from "../models/client.model.js";
 
 export class AddressCtrl {

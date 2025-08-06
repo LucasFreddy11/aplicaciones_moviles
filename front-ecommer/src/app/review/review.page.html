@@ -1,0 +1,47 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Reseñas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form (ngSubmit)="onSubmit()">
+    <ion-item>
+      <ion-label>Cliente</ion-label>
+      <ion-select [(ngModel)]="selected.client_id" name="client_id" interface="popover">
+        <ion-select-option *ngFor="let client of clients" [value]="client.id">
+          {{ client.first_name }} {{ client.last_name }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Producto</ion-label>
+      <ion-select [(ngModel)]="selected.product_id" name="product_id" interface="popover">
+        <ion-select-option *ngFor="let product of products" [value]="product.id">
+          {{ product.name }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Texto de la reseña</ion-label>
+      <ion-input [(ngModel)]="selected.review_text" name="review_text" type="text"></ion-input>
+    </ion-item>
+
+    <ion-button expand="block" type="submit">
+      {{ selected.id ? 'Actualizar' : 'Guardar' }}
+    </ion-button>
+  </form>
+
+  <ion-list>
+    <ion-item *ngFor="let review of reviews">
+      <ion-label>
+        <h2>{{ review.client?.first_name }} {{ review.client?.last_name }} comentó sobre {{ review.product?.name }}</h2>
+        <p>"{{ review.review_text }}"</p>
+      </ion-label>
+      <ion-button fill="clear" slot="end" (click)="edit(review)">Editar</ion-button>
+      <ion-button fill="clear" color="danger" slot="end" (click)="onDelete(review.id)">Eliminar</ion-button>
+    </ion-item>
+  </ion-list>
+</ion-content>

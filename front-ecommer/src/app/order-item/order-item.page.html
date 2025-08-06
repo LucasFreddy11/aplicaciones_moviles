@@ -1,0 +1,62 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Items de Orden</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form (ngSubmit)="onSubmit()">
+    <ion-item>
+      <ion-label>Orden</ion-label>
+      <ion-select [(ngModel)]="selected.order_id" name="order_id" interface="popover">
+        <ion-select-option *ngFor="let order of orders" [value]="order.id">
+          Orden #{{ order.id }} - Cliente ID: {{ order.client_id }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Producto</ion-label>
+      <ion-select [(ngModel)]="selected.product_id" name="product_id" interface="popover">
+        <ion-select-option *ngFor="let product of products" [value]="product.id">
+          {{ product.name }} (${{ product.price }})
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Descuento</ion-label>
+      <ion-select [(ngModel)]="selected.discount_id" name="discount_id" interface="popover">
+        <ion-select-option *ngFor="let discount of discounts" [value]="discount.id">
+          {{ discount.code }} ({{ discount.pct_off }}% OFF)
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Cantidad</ion-label>
+      <ion-input type="number" [(ngModel)]="selected.quantity" name="quantity"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Precio Unitario</ion-label>
+      <ion-input type="number" [(ngModel)]="selected.unit_price" name="unit_price"></ion-input>
+    </ion-item>
+
+    <ion-button expand="block" type="submit">
+      {{ selected.id ? 'Actualizar' : 'Guardar' }}
+    </ion-button>
+  </form>
+
+  <ion-list>
+    <ion-item *ngFor="let item of orderItems">
+      <ion-label>
+        <h2>Orden ID: {{ item.order?.id }} | Producto: {{ item.product?.name }}</h2>
+        <p>Cantidad: {{ item.quantity }} | Precio: ${{ item.unit_price }}</p>
+        <p>Descuento: {{ item.discount?.code || 'N/A' }} ({{ item.discount?.pct_off || 0 }}%)</p>
+      </ion-label>
+      <ion-button fill="clear" slot="end" (click)="edit(item)">Editar</ion-button>
+      <ion-button fill="clear" color="danger" slot="end" (click)="onDelete(item.id)">Eliminar</ion-button>
+    </ion-item>
+  </ion-list>
+</ion-content>

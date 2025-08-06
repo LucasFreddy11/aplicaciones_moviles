@@ -1,0 +1,45 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Métodos de Pago</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form (ngSubmit)="onSubmit()">
+    <ion-item>
+      <ion-label position="floating">Nombre</ion-label>
+      <ion-input [(ngModel)]="selected.name" name="name"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Proveedor</ion-label>
+      <ion-input [(ngModel)]="selected.provider" name="provider"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Configuración JSON</ion-label>
+      <ion-textarea [(ngModel)]="selected.config_json" name="config_json"></ion-textarea>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Activo</ion-label>
+      <ion-toggle [(ngModel)]="selected.active" name="active"></ion-toggle>
+    </ion-item>
+
+    <ion-button expand="block" type="submit">
+      {{ selected.id ? 'Actualizar' : 'Guardar' }}
+    </ion-button>
+  </form>
+
+  <ion-list>
+    <ion-item *ngFor="let method of methods">
+      <ion-label>
+        <h2>{{ method.name }} ({{ method.provider }})</h2>
+        <p>Config: {{ method.config_json }}</p>
+        <p>Estado: {{ method.active ? 'Activo' : 'Inactivo' }}</p>
+      </ion-label>
+      <ion-button fill="clear" slot="end" (click)="edit(method)">Editar</ion-button>
+      <ion-button fill="clear" color="danger" slot="end" (click)="onDelete(method.id)">Eliminar</ion-button>
+    </ion-item>
+  </ion-list>
+</ion-content>

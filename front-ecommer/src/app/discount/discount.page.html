@@ -1,0 +1,58 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Gestión de Descuentos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <form (ngSubmit)="onSubmit()">
+    <ion-item>
+      <ion-label position="floating">Código</ion-label>
+      <ion-input [(ngModel)]="discount.code" name="code"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Descripción</ion-label>
+      <ion-input [(ngModel)]="discount.description" name="description"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">% de Descuento</ion-label>
+      <ion-input type="number" [(ngModel)]="discount.pct_off" name="pct_off"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Fecha de inicio</ion-label>
+      <ion-datetime display-format="YYYY-MM-DD" [(ngModel)]="discount.start_date" name="start_date"></ion-datetime>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Fecha de fin</ion-label>
+      <ion-datetime display-format="YYYY-MM-DD" [(ngModel)]="discount.end_date" name="end_date"></ion-datetime>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Tipo</ion-label>
+      <ion-input [(ngModel)]="discount.type" name="type"></ion-input>
+    </ion-item>
+
+    <ion-button expand="block" type="submit">
+      {{ isEditing ? 'Actualizar' : 'Guardar' }}
+    </ion-button>
+  </form>
+
+  <ion-list>
+    <ion-item *ngFor="let d of discounts">
+      <ion-label>
+        <h2>{{ d.code }} - {{ d.pct_off }}%</h2>
+        <p>{{ d.description }}</p>
+        <p>Válido desde {{ d.start_date }} hasta {{ d.end_date }}</p>
+        <p><strong>Tipo:</strong> {{ d.type }}</p>
+      </ion-label>
+      <ion-button fill="clear" color="warning" slot="end" (click)="onEdit(d)">Editar</ion-button>
+      <ion-button fill="clear" color="danger" slot="end" (click)="onDelete(d.id)">Eliminar</ion-button>
+    </ion-item>
+  </ion-list>
+
+</ion-content>

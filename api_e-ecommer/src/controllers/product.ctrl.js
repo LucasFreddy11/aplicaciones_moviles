@@ -32,6 +32,7 @@ export class ProductCtrl {
 
     // Create a new product
     static create = async (req, res) => {
+        console.log('Producto recibido:', req.body);
         try {
             const { name, description, price, stock, category_id } = req.body;
             const newProduct = await Product.create({

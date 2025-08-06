@@ -1,0 +1,53 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Imágenes de Productos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form (ngSubmit)="onSubmit()">
+    <ion-item>
+      <ion-label>Producto</ion-label>
+      <ion-select [(ngModel)]="selected.product_id" name="product_id" interface="popover" required>
+        <ion-select-option *ngFor="let product of products" [value]="product.id">
+          {{ product.name }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Ruta del archivo</ion-label>
+      <ion-input type="text" [(ngModel)]="selected.file_path" name="file_path" required></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Texto alternativo</ion-label>
+      <ion-input type="text" [(ngModel)]="selected.alt_text" name="alt_text"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>¿Es primaria?</ion-label>
+      <ion-select [(ngModel)]="selected.is_primary" name="is_primary" interface="popover" required>
+        <ion-select-option [value]="true">Sí</ion-select-option>
+        <ion-select-option [value]="false">No</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-button expand="block" type="submit">
+      {{ selected.id ? 'Actualizar' : 'Guardar' }}
+    </ion-button>
+  </form>
+
+  <ion-list>
+    <ion-item *ngFor="let img of productImages">
+      <ion-label>
+        <h2>Producto: {{ img.product?.name }}</h2>
+        <p>Archivo: {{ img.file_path }}</p>
+        <p>Texto alternativo: {{ img.alt_text || '(No definido)' }}</p>
+        <p>Primaria: {{ img.is_primary ? 'Sí' : 'No' }}</p>
+      </ion-label>
+      <ion-button fill="clear" slot="end" (click)="edit(img)">Editar</ion-button>
+      <ion-button fill="clear" color="danger" slot="end" (click)="onDelete(img.id)">Eliminar</ion-button>
+    </ion-item>
+  </ion-list>
+</ion-content>

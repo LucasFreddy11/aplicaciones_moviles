@@ -8,36 +8,36 @@
 <ion-content class="ion-padding">
 
   <!-- Formulario de producto -->
-  <form (ngSubmit)="onSubmit()">
-    <ion-item>
-      <ion-label position="floating">Nombre</ion-label>
-      <ion-input [(ngModel)]="product.name" name="name"></ion-input>
-    </ion-item>
+<form (ngSubmit)="onSubmit()">
+  <ion-item>
+    <ion-label position="floating">Nombre</ion-label>
+    <ion-input [(ngModel)]="product.name" name="name" [ngModelOptions]="{ standalone: true }" required></ion-input>
+  </ion-item>
 
-    <ion-item>
-      <ion-label position="floating">Descripción</ion-label>
-      <ion-input [(ngModel)]="product.description" name="description"></ion-input>
-    </ion-item>
+  <ion-item>
+    <ion-label position="floating">Descripción</ion-label>
+    <ion-input [(ngModel)]="product.description" name="description" [ngModelOptions]="{ standalone: true }"></ion-input>
+  </ion-item>
 
-    <ion-item>
-      <ion-label position="floating">Precio</ion-label>
-      <ion-input type="number" [(ngModel)]="product.price" name="price"></ion-input>
-    </ion-item>
+  <ion-item>
+    <ion-label position="floating">Precio</ion-label>
+    <ion-input type="number" [(ngModel)]="product.price" name="price" [ngModelOptions]="{ standalone: true }" required></ion-input>
+  </ion-item>
 
-    <ion-item>
-      <ion-label position="floating">Stock</ion-label>
-      <ion-input type="number" [(ngModel)]="product.stock" name="stock"></ion-input>
-    </ion-item>
+  <ion-item>
+    <ion-label position="floating">Stock</ion-label>
+    <ion-input type="number" [(ngModel)]="product.stock" name="stock" [ngModelOptions]="{ standalone: true }" required></ion-input>
+  </ion-item>
 
-    <ion-item>
-      <ion-label position="floating">Categoría ID</ion-label>
-      <ion-input type="number" [(ngModel)]="product.category_id" name="category_id"></ion-input>
-    </ion-item>
+  <ion-item>
+    <ion-label position="floating">Categoría ID</ion-label>
+    <ion-input type="number" [(ngModel)]="product.category_id" name="category_id" [ngModelOptions]="{ standalone: true }" required></ion-input>
+  </ion-item>
 
-    <ion-button expand="block" type="submit">
-      {{ isEditing ? 'Actualizar' : 'Guardar' }}
-    </ion-button>
-  </form>
+  <ion-button expand="block" type="submit">
+    {{ isEditing ? 'Actualizar' : 'Guardar' }}
+  </ion-button>
+</form>
 
   <ion-list>
     <ion-item *ngFor="let prod of products">

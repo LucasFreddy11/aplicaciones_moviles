@@ -1,10 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonMenu, IonSplitPane,IonNote, IonMenuToggle, IonRouterOutlet, IonListHeader, IonContent, IonHeader, IonTitle, IonToolbar, IonList, IonItem, IonIcon, IonButtons, IonLabel, IonButton } from '@ionic/angular/standalone';
+import { IonContent, IonHeader, IonTitle, IonToolbar, IonList, IonItem, IonIcon, IonButtons, IonLabel, IonButton, IonInput} from '@ionic/angular/standalone';
 import { ProductService } from '../services/product.service';
 import { AlertController } from '@ionic/angular';
-import { IonicModule } from '@ionic/angular';
 
 @Component({
   selector: 'app-products',
@@ -12,12 +11,12 @@ import { IonicModule } from '@ionic/angular';
   styleUrls: ['./products.page.scss'],
   standalone: true,
   imports: [
-    IonHeader, IonButton,
+    IonHeader, IonButton, IonInput,
     IonContent,
     IonToolbar,
     IonTitle,
-    IonButtons,
-    IonIcon,
+    /*IonButtons,
+    IonIcon,*/
     IonItem,
     IonList,
     IonLabel,
@@ -28,12 +27,6 @@ import { IonicModule } from '@ionic/angular';
 
 
 export class ProductsPage implements OnInit {
-  public appPages = [
-    { title: 'Inbox', url: '/folder/inbox', icon: 'mail' },
-    { title: 'Productos', url: '/products', icon: 'basket' },
-  ];
-
-  public labels = ['Family', 'Work', 'Travel', 'Ideas'];
 
   products: any[] = [];
   product: any = {
@@ -58,6 +51,7 @@ export class ProductsPage implements OnInit {
   }
 
   onSubmit() {
+    console.log('Datos a enviar:', this.product);
     if (this.isEditing) {
       this.productService.update(this.product.id, this.product).subscribe(() => {
         this.isEditing = false;

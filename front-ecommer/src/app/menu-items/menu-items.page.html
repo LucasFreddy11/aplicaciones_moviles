@@ -1,0 +1,60 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Ítems del Menú</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form (ngSubmit)="onSubmit()">
+    <ion-item>
+      <ion-label position="floating">Nombre</ion-label>
+      <ion-input [(ngModel)]="selected.name" name="name" required></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Etiqueta</ion-label>
+      <ion-input [(ngModel)]="selected.label" name="label" required></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Ruta</ion-label>
+      <ion-input [(ngModel)]="selected.path" name="path" required></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Ícono</ion-label>
+      <ion-input [(ngModel)]="selected.icon" name="icon"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">ID del Padre</ion-label>
+      <ion-input type="number" [(ngModel)]="selected.parent_id" name="parent_id"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Orden</ion-label>
+      <ion-input type="number" [(ngModel)]="selected.display_order" name="display_order" required></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Activo</ion-label>
+      <ion-toggle [(ngModel)]="selected.active" name="active"></ion-toggle>
+    </ion-item>
+
+    <ion-button expand="block" type="submit">
+      {{ selected.id ? 'Actualizar' : 'Guardar' }}
+    </ion-button>
+  </form>
+
+  <ion-list>
+    <ion-item *ngFor="let item of menuItems">
+      <ion-label>
+        <h2>{{ item.label }} ({{ item.name }})</h2>
+        <p>Ruta: {{ item.path }} | Ícono: {{ item.icon }}</p>
+        <p>Padre ID: {{ item.parent_id }} | Orden: {{ item.display_order }} | Activo: {{ item.active ? 'Sí' : 'No' }}</p>
+      </ion-label>
+      <ion-button fill="clear" slot="end" (click)="edit(item)">Editar</ion-button>
+      <ion-button fill="clear" color="danger" slot="end" (click)="onDelete(item.id)">Eliminar</ion-button>
+    </ion-item>
+  </ion-list>
+</ion-content>

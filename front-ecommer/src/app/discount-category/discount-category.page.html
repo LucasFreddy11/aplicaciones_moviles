@@ -1,0 +1,43 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Descuento por Categoría</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form (ngSubmit)="onSubmit()">
+    <ion-item>
+      <ion-label>Descuento</ion-label>
+      <ion-select [(ngModel)]="selected.discount_id" name="discount_id" interface="popover">
+        <ion-select-option *ngFor="let d of discounts" [value]="d.id">
+          {{ d.code }} - {{ d.pct_off }}%
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Categoría</ion-label>
+      <ion-select [(ngModel)]="selected.category_id" name="category_id" interface="popover">
+        <ion-select-option *ngFor="let c of categories" [value]="c.id">
+          {{ c.name }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-button expand="block" type="submit">Guardar</ion-button>
+  </form>
+
+  <ion-list>
+    <ion-item *ngFor="let dc of discountCategories">
+      <ion-label>
+        <ion-item *ngFor="let dc of discountCategories">
+          <ion-label>
+            <h2>Categoría: {{ dc.category?.name }}</h2>
+            <p>Descuento: {{ dc.discount?.pct_off }}%</p>
+          </ion-label>
+        </ion-item>
+      </ion-label>
+      <ion-button fill="clear" color="danger" slot="end" (click)="onDelete(dc.id)">Eliminar</ion-button>
+    </ion-item>
+  </ion-list>
+</ion-content>

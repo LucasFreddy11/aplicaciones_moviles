@@ -1,0 +1,42 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Relaciones Rol - Ítem de Menú</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form (ngSubmit)="onSubmit()">
+    <ion-item>
+      <ion-label>Rol</ion-label>
+      <ion-select [(ngModel)]="selected.role_id" name="role_id" interface="popover" required>
+        <ion-select-option *ngFor="let role of roles" [value]="role.id">
+          {{ role.name }}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label>Ítem de Menú</ion-label>
+      <ion-select [(ngModel)]="selected.menu_item_id" name="menu_item_id" interface="popover" required>
+        <ion-select-option *ngFor="let item of menuItems" [value]="item.id">
+          {{ item.label }} ({{ item.path }})
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-button expand="block" type="submit">
+      {{ selected.id ? 'Actualizar' : 'Guardar' }}
+    </ion-button>
+  </form>
+
+  <ion-list>
+    <ion-item *ngFor="let item of roleMenuItems">
+      <ion-label>
+        <h2>Rol: {{ item.role?.name }}</h2>
+        <p>Ítem: {{ item.menu_item?.label }} ({{ item.menu_item?.path }})</p>
+      </ion-label>
+      <ion-button fill="clear" slot="end" (click)="edit(item)">Editar</ion-button>
+      <ion-button fill="clear" color="danger" slot="end" (click)="onDelete(item.id)">Eliminar</ion-button>
+    </ion-item>
+  </ion-list>
+</ion-content>
